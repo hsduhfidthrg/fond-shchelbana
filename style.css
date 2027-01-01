@@ -153,3 +153,6 @@ body.dark-mode .editor-field input,body.dark-mode .editor-field select,body.dark
 body.dark-mode .editor-button.secondary{color:#c1cbb8;border-color:#718069}
 body.dark-mode .editor-link{color:#c1cbb8;border-color:#718069}
 @media(max-width:650px){.editor-grid{grid-template-columns:1fr}.editor-access,.editor-panel{padding:16px}}
+
+.dossier-image{display:block;width:100%;height:auto;max-height:680px;object-fit:contain;background:#171b18}
+.registry-image{display:block;width:100%;height:100%;min-height:158px;object-fit:cover}
