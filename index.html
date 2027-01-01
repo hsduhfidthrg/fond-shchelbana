@@ -8,12 +8,34 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <section class="access-screen" id="accessScreen" aria-label="Авторизация">
+    <form class="access-box" id="accessForm">
+      <div class="access-mark">ФЩ</div>
+      <p class="access-kicker">ФОНД ЩЕЛБАНА / ВНУТРЕННЯЯ СЕТЬ</p>
+      <h1>Идентификация сотрудника</h1>
+      <p class="access-copy">Для продолжения введите персональный код доступа.</p>
+      <input id="staffCode" type="password" autocomplete="off" placeholder="Код сотрудника" required>
+      <button type="submit">ПОДТВЕРДИТЬ ДОСТУП</button>
+      <p class="access-error" id="accessError" aria-live="polite"></p>
+      <div class="access-foot">АВТОРИЗОВАННЫЙ ДОСТУП / ФЩ-01</div>
+    </form>
+  </section>
+  <section class="denied-screen" id="deniedScreen" hidden>
+    <div class="denied-box">
+      <div class="denied-mark">!</div>
+      <p class="access-kicker">ФОНД ЩЕЛБАНА / СИСТЕМА КОНТРОЛЯ ДОСТУПА</p>
+      <h1>ДОСТУП ЗАПРЕЩЁН</h1>
+      <p>Введённый код не зарегистрирован в системе.</p>
+      <button type="button" onclick="location.reload()">ВЕРНУТЬСЯ</button>
+    </div>
+  </section>
   <header class="topbar">
     <a class="brand" href="index.html" aria-label="Фонд Щелбана — главная">
       <span class="brand-mark">ФЩ</span>
       <span class="brand-name">ФОНД ЩЕЛБАНА<small>АНОМАЛЬНЫЙ ОТДЕЛ</small></span>
     </a>
     <div class="top-meta"><span class="status-dot"></span> ПОРТАЛ ДОСТУПЕН <span class="meta-divider">/</span> ВНУТРЕННЯЯ СЕТЬ</div>
+    <div class="staff-profile" id="staffProfile" hidden></div>
   </header>
   <main class="layout">
     <aside class="events panel">
@@ -38,5 +60,36 @@
     </section>
   </main>
   <footer class="footer">ПРИ ВОЗНИКНОВЕНИИ ОШИБОК ОБРАТИТЕСЬ К АДМИНИСТРАТОРУ СИСТЕМЫ.</footer>
+  <script>
+    // Индекс служебных записей портала
+    const directoryIndex = [
+      { digest: "f735d2878002006528ce8f6fcc53792e372bd17604b178c488772a90ad55fb40", label: "Алексей А.", role: "Руководитель совета директоров" },
+      { digest: "c23f4409293119bceae2a4d60841e2cc8c5e98089922e1852947af3472fc3a81", label: "Василий К.", role: "Руководитель аномального отдела" }
+    ];
+
+    async function fingerprint(value) {
+      const bytes = new TextEncoder().encode(value);
+      const result = await crypto.subtle.digest("SHA-256", bytes);
+      return Array.from(new Uint8Array(result), byte => byte.toString(16).padStart(2, "0")).join("");
+    }
+
+    document.getElementById("accessForm").addEventListener("submit", async event => {
+      event.preventDefault();
+      const field = document.getElementById("staffCode");
+      const entered = await fingerprint(field.value);
+      const record = directoryIndex.find(item => item.digest === entered);
+
+      if (!record) {
+        document.getElementById("accessScreen").hidden = true;
+        document.getElementById("deniedScreen").hidden = false;
+        return;
+      }
+
+      document.getElementById("accessScreen").hidden = true;
+      document.getElementById("staffProfile").hidden = false;
+      document.getElementById("staffProfile").innerHTML =
+        '<span>' + record.label + '</span><small>' + record.role + '</small>';
+    });
+  </script>
 </body>
 </html>
