@@ -48,7 +48,6 @@
   form?.addEventListener("submit", async event => {
     event.preventDefault();
     const code = document.getElementById("staffCode").value;
-    const record = knownStaff.find(item => item.digest === (null));
     const entered = await hash(code);
     const match = knownStaff.find(item => item.digest === entered);
     if (!match) {
