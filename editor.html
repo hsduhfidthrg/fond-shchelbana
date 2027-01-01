@@ -10,9 +10,9 @@
   <p class="intro">Изменение карточек аномальных объектов с публикацией непосредственно в репозиторий Фонда.</p>
   <section class="editor-access">
     <h2>Подключение к GitHub</h2>
-    <p class="editor-note">Для публикации нужен персональный токен GitHub с доступом Contents: Read and write только к репозиторию hsduhfidthrg/fond-shchelbana. Токен используется только в этой вкладке и не сохраняется в хранилище браузера. Не вставляй его на чужих устройствах.</p>
+    <p class="editor-note">Для публикации нужен персональный токен GitHub с доступом Contents: Read and write только к репозиторию hsduhfidthrg/fond-shchelbana. Токен используется только в этой вкладке и не сохраняется в хранилище браузера. Не вставляй его на чужих устройствах. <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Создать Fine-grained token на GitHub</a>.</p>
     <div class="editor-field"><label for="githubToken">PERSONAL ACCESS TOKEN</label><input id="githubToken" type="password" autocomplete="off" placeholder="github_pat_..." spellcheck="false"></div>
-    <div class="editor-actions"><button class="editor-button" id="connectButton" type="button">ПОДКЛЮЧИТЬСЯ</button><span class="editor-small" id="connectionState">Нет активного подключения</span></div>
+    <p class="editor-small">При создании токена выбери Resource owner: hsduhfidthrg, Repository access: Only select repositories → fond-shchelbana. В Repository permissions установи Contents: Read and write. Остальные права не нужны. Срок действия лучше поставить 7 или 30 дней.</p><div class="editor-actions"><button class="editor-button" id="connectButton" type="button">ПОДКЛЮЧИТЬСЯ</button><span class="editor-small" id="connectionState">Нет активного подключения</span></div>
   </section>
   <section class="editor-panel" id="editorPanel" hidden>
     <div class="editor-grid">
