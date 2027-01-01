@@ -34,8 +34,7 @@
       <span class="brand-mark">ФЩ</span>
       <span class="brand-name">ФОНД ЩЕЛБАНА<small>АНОМАЛЬНЫЙ ОТДЕЛ</small></span>
     </a>
-    <div class="top-meta"><span class="status-dot"></span> ПОРТАЛ ДОСТУПЕН <span class="meta-divider">/</span> ВНУТРЕННЯЯ СЕТЬ</div>
-    <div class="staff-profile" id="staffProfile" hidden></div>
+    <div class="top-actions"><div class="top-meta"><span class="status-dot"></span> ПОРТАЛ ДОСТУПЕН <span class="meta-divider">/</span> ВНУТРЕННЯЯ СЕТЬ</div><div class="staff-profile" id="staffProfile"></div><button class="theme-toggle" id="themeToggle" type="button" aria-label="Переключить тему">◐ <span>ТЕМА</span></button></div>
   </header>
   <main class="layout">
     <aside class="events panel">
@@ -50,46 +49,16 @@
       <h1>ФОНД <em>ЩЕЛБАНА</em></h1>
       <p class="intro">Аномальный отдел — одно из наиболее финансируемых подразделений Фонда.</p>
       <div class="notice"><span class="notice-icon">!</span><div><strong>СЛУЖЕБНОЕ УВЕДОМЛЕНИЕ</strong><p>Для работы с материалами используйте соответствующие разделы базы данных. Часть документов может иметь ограничения доступа.</p></div></div>
-      <div class="section-heading"><span>РАЗДЕЛЫ</span><span class="tiny-code">КАТАЛОГ ПОРТАЛА</span></div>
-      <nav class="directory" aria-label="Разделы сайта">
-        <a class="directory-card" href="anomalies.html"><span class="card-number">01</span><span class="card-icon">◈</span><span class="card-title">АНОМАЛЬНЫЙ СПИСОК</span><span class="card-desc">Учётные записи зарегистрированных аномалий.</span><span class="card-link">Перейти к разделу <b>→</b></span></a>
-        <a class="directory-card" href="archive.html"><span class="card-number">02</span><span class="card-icon">▤</span><span class="card-title">АРХИВ</span><span class="card-desc">Отчёты, происшествия, исследования и служебные документы.</span><span class="card-link">Перейти к разделу <b>→</b></span></a>
-        <a class="directory-card" href="personnel.html"><span class="card-number">03</span><span class="card-icon">▣</span><span class="card-title">ПЕРСОНАЛ</span><span class="card-desc">Сотрудники, подразделения и организационная структура.</span><span class="card-link">Перейти к разделу <b>→</b></span></a>
+      <div class="section-heading"><span>ОСНОВНЫЕ РАЗДЕЛЫ</span><span class="tiny-code">КАТАЛОГ ПОРТАЛА</span></div>
+      <nav class="directory directory-primary" aria-label="Основные разделы">
+        <a class="directory-card" href="anomalies.html"><span class="card-number">01</span><span class="card-icon">◈</span><span class="card-title">АНОМАЛЬНЫЙ РЕЕСТР</span><span class="card-desc">Карточки зарегистрированных объектов, сведения об их свойствах и действующие регламенты содержания.</span><span class="card-link">Открыть реестр <b>→</b></span></a>
+        <a class="directory-card" href="archive.html"><span class="card-number">02</span><span class="card-icon">▤</span><span class="card-title">АРХИВ ФОНДА</span><span class="card-desc">Материалы расследований, внутренние отчёты, хронология происшествий и документы подразделений.</span><span class="card-link">Открыть архив <b>→</b></span></a>
       </nav>
-      <div class="bottom-strip"><span>ФОНД ЩЕЛБАНА © 2027</span><span>СЛУЖЕБНОЕ ПОЛЬЗОВАНИЕ</span><span>ПОРТАЛ / 1.1</span></div>
+      <div class="minor-directory"><span>ДОПОЛНИТЕЛЬНЫЙ РАЗДЕЛ</span><a href="personnel.html">Персонал и структура Фонда <b>→</b></a></div>
+      <div class="bottom-strip"><span>ФОНД ЩЕЛБАНА © 2027</span><span>СЛУЖЕБНОЕ ПОЛЬЗОВАНИЕ</span><span>ПОРТАЛ / 1.2</span></div>
     </section>
   </main>
   <footer class="footer">ПРИ ВОЗНИКНОВЕНИИ ОШИБОК ОБРАТИТЕСЬ К АДМИНИСТРАТОРУ СИСТЕМЫ.</footer>
-  <script>
-    // Индекс служебных записей портала
-    const directoryIndex = [
-      { digest: "f735d2878002006528ce8f6fcc53792e372bd17604b178c488772a90ad55fb40", label: "Алексей А.", role: "Руководитель совета директоров" },
-      { digest: "c23f4409293119bceae2a4d60841e2cc8c5e98089922e1852947af3472fc3a81", label: "Василий К.", role: "Руководитель аномального отдела" }
-    ];
-
-    async function fingerprint(value) {
-      const bytes = new TextEncoder().encode(value);
-      const result = await crypto.subtle.digest("SHA-256", bytes);
-      return Array.from(new Uint8Array(result), byte => byte.toString(16).padStart(2, "0")).join("");
-    }
-
-    document.getElementById("accessForm").addEventListener("submit", async event => {
-      event.preventDefault();
-      const field = document.getElementById("staffCode");
-      const entered = await fingerprint(field.value);
-      const record = directoryIndex.find(item => item.digest === entered);
-
-      if (!record) {
-        document.getElementById("accessScreen").hidden = true;
-        document.getElementById("deniedScreen").hidden = false;
-        return;
-      }
-
-      document.getElementById("accessScreen").hidden = true;
-      document.getElementById("staffProfile").hidden = false;
-      document.getElementById("staffProfile").innerHTML =
-        '<span>' + record.label + '</span><small>' + record.role + '</small>';
-    });
-  </script>
+  <script src="portal.js"></script>
 </body>
 </html>
