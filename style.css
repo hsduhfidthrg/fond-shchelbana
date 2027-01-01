@@ -127,3 +127,29 @@ body.dark-mode .directory-card:hover,body.dark-mode .anomaly-card:hover{backgrou
 body.dark-mode .theme-toggle{border-color:#64715e;color:#e1e7db}
 @media(max-width:850px){.anomaly-grid{grid-template-columns:1fr}.detail-layout{grid-template-columns:1fr 1.4fr}.directory-primary .directory-card{min-height:190px}}
 @media(max-width:620px){.top-actions{gap:9px}.top-actions .top-meta{display:none}.staff-profile{display:none}.directory-primary{grid-template-columns:1fr}.directory-primary .directory-card{min-height:170px}.minor-directory{align-items:flex-start;flex-direction:column}.subpage{padding:27px 15px 42px}.anomaly-card{grid-template-columns:115px minmax(0,1fr)}.anomaly-card-info{padding:12px}.detail-layout{grid-template-columns:1fr}.detail-photo{max-width:100%}.detail-heading{flex-direction:column}.archive-empty{padding:17px;align-items:flex-start}.registry-count{padding:8px 12px}}
+
+/* Редактор Фонда */
+.editor-access,.editor-panel{background:var(--paper);border:1px solid var(--line);padding:22px;margin:20px 0}
+.editor-access h2,.editor-panel h2{font:700 19px Georgia,serif;margin:0 0 9px;color:var(--ink)}
+.editor-note{font-size:12px;line-height:1.6;color:var(--muted);max-width:760px}
+.editor-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.editor-field{display:flex;flex-direction:column;gap:7px;margin:13px 0}
+.editor-field label{font-size:10px;letter-spacing:.7px;color:var(--green);font-weight:700}
+.editor-field input,.editor-field select,.editor-field textarea{width:100%;border:1px solid var(--line);background:var(--page);color:var(--ink);padding:11px 12px;font:13px Arial,sans-serif;outline:none}
+.editor-field textarea{min-height:110px;resize:vertical;line-height:1.55}
+.editor-field input:focus,.editor-field textarea:focus,.editor-field select:focus{border-color:var(--green)}
+.editor-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.editor-button{border:1px solid var(--green-dark);background:var(--green-dark);color:#fff;padding:12px 17px;font-size:10px;letter-spacing:.6px;cursor:pointer}
+.editor-button.secondary{background:transparent;color:var(--green-dark)}
+.editor-button:disabled{opacity:.5;cursor:wait}
+.editor-status{font-size:11px;line-height:1.5;color:var(--muted);min-height:18px;margin-top:13px}
+.editor-status.error{color:#b65e4c}.editor-status.success{color:#668452}
+.editor-image-preview{width:160px;aspect-ratio:1;background:#d97824;object-fit:cover;border:1px solid var(--line);display:block}
+.editor-small{font-size:10px;color:var(--muted);line-height:1.5}
+.editor-link{display:inline-block;margin:15px 0 0;padding:8px 10px;border:1px solid #718069;color:#596b4f;text-decoration:none;font-size:9px;letter-spacing:.6px}
+.editor-link:hover{background:#edf0e8}
+body.dark-mode .editor-access,body.dark-mode .editor-panel{background:#222823;border-color:#3e493e}
+body.dark-mode .editor-field input,body.dark-mode .editor-field select,body.dark-mode .editor-field textarea{background:#171b18;border-color:#3e493e;color:#e0e4dc}
+body.dark-mode .editor-button.secondary{color:#c1cbb8;border-color:#718069}
+body.dark-mode .editor-link{color:#c1cbb8;border-color:#718069}
+@media(max-width:650px){.editor-grid{grid-template-columns:1fr}.editor-access,.editor-panel{padding:16px}}
